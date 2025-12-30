@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Verbena Joven · Ayuntamiento de Pozuelo de Alarcón</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Verbena Joven en Pozuelo de Alarcón. Evento exclusivo para menores de 14 a 18 años. Prohibido el alcohol. DNI obligatorio.">
+  <meta name="theme-color" content="#004a8f">
+
+  <style>
+    :root {
+      --primary:#004a8f; --secondary:#eef4fa; --accent:#c8102e;
+      --text:#1b1b1b; --muted:#666; --border:#d4dbe3; --bg:#f4f6f9;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+    header{background:var(--primary);color:#fff;padding:20px}
+    header .container{max-width:1100px;margin:0 auto}
+    header h1{margin:0;font-size:22px}
+    header span{font-size:14px;opacity:.9}
+
+    main{max-width:1100px;margin:0 auto;padding:40px 20px 80px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px}
+
+    .card,.ticket{background:#fff;border-radius:12px;border:1px solid var(--border);padding:28px}
+    .ticket{border:2px solid var(--primary)}
+    .badge{display:inline-block;background:var(--secondary);color:var(--primary);font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;margin-bottom:16px}
+    h2{margin-top:0;font-size:34px}
+    .subtitle{color:var(--muted);font-size:17px;margin-bottom:24px}
+
+    .info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .info{background:#fafbfd;border:1px solid var(--border);border-radius:10px;padding:16px}
+    .info span{font-size:13px;color:var(--muted);display:block}
+    .info strong{font-size:16px}
+
+    .notice{margin-top:24px;padding:18px;border-radius:10px;background:#fff3f3;border:1px solid #f1b0b7;color:#8a0f1f;font-size:14px}
+
+    .location{margin-top:28px;padding-top:20px;border-top:1px solid var(--border)}
+    .map-link{display:inline-block;margin-top:10px;color:var(--primary);font-weight:600;text-decoration:none}
+
+    .price{font-size:30px;font-weight:700;color:var(--primary);margin:0}
+    .price-note{color:var(--muted);font-size:14px;margin-bottom:18px}
+
+    .btn{display:block;width:100%;text-align:center;padding:14px;font-size:16px;font-weight:600;color:#fff;background:var(--accent);border-radius:8px;text-decoration:none;margin-top:16px}
+    .btn.secondary{background:#6b7280}
+    .btn:hover{filter:brightness(1.05)}
+
+    .legal{margin-top:18px;font-size:13px;color:var(--muted)}
+
+    .rules{margin-top:28px}
+    .rules ul{padding-left:18px}
+    .rules li{margin-bottom:8px}
+
+    footer{background:#e8ecf1;border-top:1px solid var(--border);padding:24px;text-align:center;font-size:13px;color:var(--muted)}
+
+    /* POPUP */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:9999}
+    .modal-content{background:#fff;max-width:520px;border-radius:12px;padding:28px;margin:16px}
+    .modal h3{margin-top:0}
+    .modal p{font-size:14px}
+
+    /* IMPRESIÓN */
+    @media print{
+      header,footer,.btn,.modal{display:none}
+      body{background:#fff}
+      main{grid-template-columns:1fr;padding:0}
+      .card,.ticket{border:none}
+    }
+
+    @media(max-width:900px){main{grid-template-columns:1fr}h2{font-size:28px}}
+  </style>
+</head>
+
+<body>
+
+<!-- POPUP DE AVISO -->
+<div class="modal" id="aviso">
+  <div class="modal-content">
+    <h3>Aviso importante</h3>
+    <p><strong>Evento exclusivo para menores de 14 a 18 años.</strong></p>
+    <p>Es obligatorio presentar <strong>DNI o documento oficial</strong>.</p>
+    <p>🚫 <strong>Prohibida la venta, consumo y entrada de alcohol</strong> al recinto.</p>
+    <a class="btn" onclick="document.getElementById('aviso').style.display='none'">He leído y acepto</a>
+  </div>
+</div>
+
+<header>
+  <div class="container">
+    <h1>Ayuntamiento de Pozuelo de Alarcón</h1>
+    <span>Área de Juventud · Eventos</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <span class="badge">Evento juvenil oficial</span>
+    <h2>Verbena Joven · Noche del 31 de diciembre</h2>
+    <p class="subtitle">Evento dirigido a jóvenes del municipio con control de acceso y normativa específica.</p>
+
+    <div class="info-grid">
+      <div class="info"><span>Fecha</span><strong>31 de diciembre</strong></div>
+      <div class="info"><span>Horario</span><strong>22:00 h – 05:00 h</strong></div>
+      <div class="info"><span>Edad</span><strong>14 a 18 años</strong></div>
+      <div class="info"><span>Precio</span><strong>Gratis hasta las 02:00 h</strong></div>
+    </div>
+
+    <div class="notice">
+      🚫 <strong>Alcohol prohibido</strong><br>
+      No se permitirá la venta, consumo ni la entrada de bebidas alcohólicas al recinto.
+    </div>
+
+    <div class="location">
+      <h3>Ubicación</h3>
+      <p><strong>Recinto Ferial de Pozuelo de Alarcón</strong></p>
+      <p>Avenida de los Estados Unidos de América s/n · 28224 Pozuelo de Alarcón (Madrid)</p>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Recinto+Ferial+Pozuelo+de+Alarcón" target="_blank">Ver en Google Maps</a>
+    </div>
+
+    <div class="rules">
+      <h3>Normas del recinto</h3>
+      <ul>
+        <li>Acceso exclusivo para menores de 14 a 18 años.</li>
+        <li>Obligatorio presentar DNI o documento oficial.</li>
+        <li>Prohibida la entrada, venta y consumo de alcohol.</li>
+        <li>No se permite el acceso con objetos peligrosos.</li>
+        <li>Se podrá realizar control de seguridad en el acceso.</li>
+        <li>El incumplimiento de las normas implicará la expulsión.</li>
+      </ul>
+    </div>
+  </section>
+
+  <aside class="ticket">
+    <p class="price">Entrada gratuita</p>
+    <p class="price-note">Hasta las 02:00 h</p>
+
+    <p class="price">5,50 €</p>
+    <p class="price-note">A partir de las 02:00 h (por persona)</p>
+
+    <a class="btn" href="https://www.tomaticket.es/es-es/entradas-verbena-31-d-en-madrid" target="_blank">
+      Comprar entrada en Tomaticket
+    </a>
+
+    <a class="btn secondary" onclick="window.print()">Imprimir información</a>
+
+    <div class="legal">
+      Evento organizado por el Ayuntamiento de Pozuelo de Alarcón · Área de Juventud.
+    </div>
+  </aside>
+
+</main>
+
+<footer>
+  © 2025 Ayuntamiento de Pozuelo de Alarcón · Área de Juventud
+</footer>
+<!-- SECCIÓN ENTRADAS -->
+<section class="card" style="max-width:1100px;margin:0 auto 40px;">
+  <span class="badge">Entradas</span>
+  <h2>Compra de entradas</h2>
+  <p class="subtitle">
+    La gestión de entradas se realiza a través de plataforma externa autorizada.
+  </p>
+
+  <p><strong>Acceso gratuito:</strong> hasta las 02:00 h.</p>
+  <p><strong>Precio a partir de las 02:00 h:</strong> 5,50 € por persona.</p>
+
+  <a class="btn" href="https://www.tomaticket.es/es-es/entradas-verbena-31-d-en-madrid" target="_blank">
+    Comprar entrada en Tomaticket
+  </a>
+
+  <p style="margin-top:16px;font-size:13px;color:#666">
+    Evento exclusivo para menores de 14 a 18 años.  
+    DNI obligatorio.  
+    Prohibida la venta, consumo y entrada de alcohol.
+  </p>
+</section>
+
+<!-- SECCIÓN AVISO LEGAL Y PRIVACIDAD -->
+<section class="card" style="max-width:1100px;margin:0 auto 40px;">
+  <span class="badge">Información legal</span>
+  <h2>Aviso legal y protección de datos</h2>
+
+  <h3>Organización</h3>
+  <p>
+    Evento organizado por el Ayuntamiento de Pozuelo de Alarcón,
+    Área de Juventud, con motivo de las celebraciones de Nochevieja.
+  </p>
+
+  <h3>Condiciones de acceso</h3>
+  <ul>
+    <li>Evento exclusivo para menores de edad entre 14 y 18 años.</li>
+    <li>Será obligatorio presentar DNI u otro documento oficial en vigor.</li>
+    <li>No se permitirá el acceso a mayores de 18 años.</li>
+    <li>Prohibida la venta, consumo y entrada de bebidas alcohólicas al recinto.</li>
+    <li>La organización podrá realizar controles de seguridad.</li>
+    <li>El incumplimiento de las normas podrá conllevar la expulsión del recinto.</li>
+  </ul>
+
+  <h3>Protección de datos</h3>
+  <p>
+    Los datos personales recabados se utilizarán exclusivamente para la gestión
+    del evento y el control de accesos, de conformidad con el Reglamento (UE)
+    2016/679 (RGPD) y la normativa vigente.
+  </p>
+
+  <h3>Responsabilidad</h3>
+  <p>
+    La asistencia al evento implica la aceptación expresa de las presentes
+    condiciones.
+  </p>
+
+  <a class="btn secondary" onclick="window.print()">Descargar información en PDF</a>
+</section>
+</body>
+</html>
